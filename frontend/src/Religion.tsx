@@ -70,13 +70,10 @@ const Religion = () => {
                             <div className="card-body">
                                 <h5 className="card-title">Religion Details</h5>
 
-                                <form>
                                     <div className="inputContainer">
                                         <div className="selectContainer">
                                             <select
                                                 className="selectField"
-                                                value={religion}
-                                                onChange={(e) => setReligion(e.target.value)}
                                             >
                                                 <option value="">--Religion--</option>
                                                 <option value="muslim">Muslim</option>
@@ -86,8 +83,7 @@ const Religion = () => {
                                         </div>
                                     </div>
 
-                                    {religion === "hindu" && (
-                                        <>
+                                    
                                             <p>Are you interested in astrology?</p>
                                             <div className="inputContainer">
                                                 <div className="radioGroup">
@@ -134,8 +130,7 @@ const Religion = () => {
                                                     </select>
                                                 </div>
                                             </div>
-                                        </>
-                                    )}
+                                    
                                     <div className="inputContainer">
                                         <div className="fileContainer">
                                             <input
@@ -177,7 +172,6 @@ const Religion = () => {
                                         <button className="buttons" type="button" onClick={()=>nav('/userdetails')}><FontAwesomeIcon icon={faArrowLeft} />&nbsp; Back</button>
                                         <button id="button" type="button" onClick={onnavig}>Next&nbsp;<FontAwesomeIcon icon={faArrowRight} /></button>
                                     </div>
-                                </form>
                             </div>
                         </div>
                     </div>

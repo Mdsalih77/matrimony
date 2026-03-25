@@ -71,14 +71,12 @@ const UserDetails = () => {
               <div className="card-body" >
                 <h5 className="card-title">Family Details</h5>
 
-                <form >
                   <div className="inputContainer">
                     <div className="checkboxGroup">
                       <label className="checkboxLabel">
                         <input
                           type="checkbox"
                           className="checkboxField"
-                          onChange={(e) => setShowBrother(e.target.checked)}
                         />
                         <span>Brother</span>
                       </label>
@@ -86,7 +84,6 @@ const UserDetails = () => {
                         <input
                           type="checkbox"
                           className="checkboxField"
-                          onChange={(e) => setShowSister(e.target.checked)}
                         />
                         <span>Sister</span>
                       </label>
@@ -168,7 +165,7 @@ const UserDetails = () => {
                               value="Elder"
                               className="radioField"
                             />
-                            <span>Elder sister</span>
+                            <span>Elder </span>
                           </label>
 
                           <label className="radioLabel">
@@ -178,7 +175,7 @@ const UserDetails = () => {
                               value="Younger"
                               className="radioField"
                             />
-                            <span>Younger sister</span>
+                            <span>Younger </span>
                           </label>
                         </div>
                       </div>
@@ -248,7 +245,6 @@ const UserDetails = () => {
                     <button className="buttons" type="button" onClick={()=>nav('/userdetail')}><FontAwesomeIcon icon={faArrowLeft} />&nbsp; Back</button>
                     <button id="button" type="button" onClick={onnavig}>Next&nbsp;<FontAwesomeIcon icon={faArrowRight} /></button>
                   </div>
-                </form>
               </div>
             </div>
           </div>

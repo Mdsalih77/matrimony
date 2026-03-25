@@ -83,8 +83,6 @@ const Marriage = () => {
                                                         name="maritalStatus"
                                                         value="new"
                                                         className="radioField"
-                                                        onChange={(e) => setfirstmarriage(e.target.checked)}
-
                                                     />
                                                     <span>New Marriage</span>
                                                 </label>
@@ -95,7 +93,6 @@ const Marriage = () => {
                                                         name="maritalStatus"
                                                         value="divorced"
                                                         className="radioField"
-                                                        onChange={(e) => setsecondmarriage(e.target.checked)}
                                                     />
                                                     <span>Second Marriage</span>
                                                 </label>
@@ -127,11 +124,12 @@ const Marriage = () => {
                                                         </label>
                                                     </div>
                                                 </div>
-                                                
+
                                             )
-                                        }{
+                                        }
+                                        {
                                             secondmarriage && (
-                                                          <div className="inputContainer">
+                                                <div className="inputContainer">
                                                     <div className="radioGroup">
                                                         <label className="radioLabel">
                                                             <input

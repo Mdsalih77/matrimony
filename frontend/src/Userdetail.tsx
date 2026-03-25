@@ -69,7 +69,6 @@ const Userdetail = () => {
               <div className="card-body">
                 <h5 className="card-title">Family Details</h5>
                 <p className="card-text">
-                  <form action="" >
                     <div className="inputContainer">
                         <FontAwesomeIcon icon={faUser} className='inputIcon'/>
                       <input
@@ -142,7 +141,6 @@ const Userdetail = () => {
                     <button id="button" type="button" onClick={onnavig}>Next&nbsp;<FontAwesomeIcon icon={faArrowRight} /></button>
                      </div>
 
-                  </form>
                 </p>
               </div>
             </div>

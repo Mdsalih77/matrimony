@@ -1,11 +1,62 @@
-import React from 'react'
+import React, { ChangeEvent, FormEvent, useState } from 'react'
 import Footer from './Footer'
 import photo from './photo.jpg';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser ,faAt, faPhone, faCalendar , faKey } from "@fortawesome/free-solid-svg-icons";
+import { faUser, faAt, faPhone, faCalendar, faKey } from "@fortawesome/free-solid-svg-icons";
+
+interface FormData {
+    name: string;
+    email: string;
+    number: number;
+    dob: string;
+    password: string;
+}
 
 const Userregister = () => {
+
+    const [formData, setFormData] = useState<FormData>({
+        name: "",
+        email: "",
+        number: 0,
+        dob: "",
+        password: "",
+    });
+
+    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        try {
+            const res = await fetch("http://localhost:5000/users", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData),
+            });
+
+            if (res.ok) {
+                await res.json();
+                setFormData({
+                    name: "", email: "", number: 0,
+                    dob: "",
+                    password: "",
+                });
+            } else {
+                alert("Failed to send message ");
+            }
+        } catch (error: unknown) {
+            if (error instanceof Error) {
+                console.error(error);
+                alert("Error: " + error.message);
+            } else {
+                console.error("Unknown error", error);
+                alert("An unexpected error occurred");
+            }
+        }
+    };
+
     const nav = useNavigate()
 
     const onnavig = () => nav('/userlogin')
@@ -26,26 +77,32 @@ const Userregister = () => {
             </div>
 
             <div>
-                <form action="" className="form_main">
+                <form action="" className="form_main" onSubmit={handleSubmit}>
                     <p className="heading" style={{ textDecoration: 'underline' }}>Register</p>
                     <p>Find your soulmate</p>
 
                     <div className="inputContainer">
-                        <FontAwesomeIcon icon={faUser} className='inputIcon'/>
+                        <FontAwesomeIcon icon={faUser} className='inputIcon' />
                         <input
                             type="text"
                             className="inputField"
                             id="Name"
                             placeholder="Name"
+                            name='name'
+                            value={formData.name}
+                            onChange={handleChange}
                         />
                     </div>
                     <div className="inputContainer">
-                        <FontAwesomeIcon icon={faAt} className='inputIcon'/>
+                        <FontAwesomeIcon icon={faAt} className='inputIcon' />
                         <input
                             type="email"
                             className="inputField"
                             id="Email"
+                            name='email'
                             placeholder="Email"
+                            value={formData.email}
+                            onChange={handleChange}
                         />
                     </div>
                     <div className="inputContainer">
@@ -54,6 +111,9 @@ const Userregister = () => {
                             type="number"
                             className="inputField"
                             id="phnum"
+                            name='number'
+                            value={formData.number}
+                            onChange={handleChange}
                             placeholder="phnum"
                         />
                     </div>
@@ -63,7 +123,10 @@ const Userregister = () => {
                             type="date"
                             className="inputField"
                             id="Dob"
+                            name='dob'
                             placeholder="Dob"
+                            value={formData.dob}
+                            onChange={handleChange}
                         />
                     </div>
                     <div className="inputContainer">
@@ -73,6 +136,9 @@ const Userregister = () => {
                             className="inputField"
                             id="password"
                             placeholder="Password"
+                            name='password'
+                            value={formData.password}
+                            onChange={handleChange}
                         />
                     </div>
                     <p>Do you have an account</p>
